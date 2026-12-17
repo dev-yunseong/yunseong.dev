@@ -8,7 +8,8 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  # Keep the image path used by Watchtower independent of the repository name.
+  IMAGE_NAME: ${{ github.repository_owner }}/personal-website
 
 jobs:
   test:

@@ -1,4 +1,4 @@
-# personal-website
+# yunseong.dev
 
 Personal website and publishing/admin application. Java 21, Spring Boot 3.5,
 server-rendered Thymeleaf, PostgreSQL with pgvector, S3-compatible storage.
