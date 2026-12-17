@@ -5,6 +5,7 @@
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?style=flat-square&logo=thymeleaf&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 ## 📋 프로젝트 개요
 
@@ -16,7 +17,7 @@
 - **일별 브리핑** — 외부 에이전트가 작성한 브리핑을 날짜와 종류별로 모아 보여 줍니다.
 - **프로젝트 보고서** — 관리자는 프로젝트별 상태와 최근 갱신 시각을 확인합니다.
 
-[사이트 방문](https://yunseong.dev) · [게시 과정](#markdown-초안부터-게시까지) · [로컬 실행](#로컬-실행) · [CLI 설치](#website-cli-설치) · [관리자 콘솔](#관리자-로그인-유지와-프로젝트-콘솔)
+[사이트 방문](https://yunseong.dev) · [배포 구조](#deployment) · [게시 과정](#markdown-초안부터-게시까지) · [로컬 실행](#로컬-실행) · [CLI 설치](#website-cli-설치) · [관리자 콘솔](#관리자-로그인-유지와-프로젝트-콘솔)
 
 ## 🔧 주요 기능과 공개 범위
 
@@ -40,6 +41,47 @@ flowchart LR
 ### 🛠️ 기술 스택
 
 Java 21에서 Spring Boot와 Thymeleaf로 페이지를 렌더링합니다. 데이터는 pgvector를 설치한 PostgreSQL과 S3 호환 저장소에 보관합니다.
+
+<a id="deployment"></a>
+
+## 🐳 배포 아키텍처
+
+GitHub Actions가 테스트를 통과한 버전을 Docker 이미지로 게시합니다. Linux 홈서버에서는 Watchtower가 새 이미지를 감지해 애플리케이션 컨테이너를 교체하고, nginx가 방문자의 요청을 Spring Boot로 전달합니다.
+
+```mermaid
+flowchart TB
+    subgraph CI["GitHub Actions"]
+        PR["Pull request"] --> T["Gradle 테스트"]
+        Main["main 푸시"] --> T
+        T -->|main 푸시에서 통과| B["Docker 이미지 빌드"]
+    end
+    B -->|커밋 SHA 및 latest| G["GitHub Container Registry"]
+    subgraph Host["Linux 홈서버"]
+        W["Watchtower"] -->|컨테이너 교체| S["Spring Boot · 8080"]
+        N["nginx"] -->|HTTP 요청 전달| S
+    end
+    G -. 새 이미지 .-> W
+    U["방문자"] -->|HTTPS| N
+    S --> DB[("PostgreSQL · pgvector")]
+    S --> F["S3 호환 이미지 저장소"]
+```
+
+| 단계 | 구현 | 확인할 내용 |
+| --- | --- | --- |
+| 검증 | [CI 워크플로](.github/workflows/ci.yml) | PR과 `main` 푸시에서 테스트를 실행합니다. 실패하면 테스트 보고서를 보관합니다. |
+| 이미지 생성 | [Dockerfile](Dockerfile) | JDK 21로 빌드한 JAR을 JRE 21 기반 실행 이미지에 복사합니다. 비공개 패키지 인증 정보는 빌드 시크릿으로 전달합니다. |
+| 로컬 개발 | [Compose 구성](compose.yaml) | PostgreSQL과 MinIO를 실행하고 `storage-init`이 버킷을 준비합니다. 애플리케이션은 호스트에서 실행합니다. |
+
+### Docker 이미지 직접 빌드
+
+아래 명령은 [GitHub 인증 정보](#1-github-인증-정보)를 환경 변수로 설정한 뒤 저장소 루트에서 실행합니다. CI에서는 테스트가 먼저 끝나므로 Dockerfile의 Gradle 빌드가 테스트를 생략합니다.
+
+```sh
+./gradlew test
+docker build --secret id=GITHUB_USERNAME --secret id=GITHUB_TOKEN -t personal-website:local .
+```
+
+개발 환경에서 서버를 실행하려면 [로컬 실행](#로컬-실행) 절차를 따르세요. `docker compose ps -a`에서 버킷 초기화 작업인 `storage-init`이 종료 코드 0으로 끝났는지 확인할 수 있습니다.
 
 <a id="markdown-초안부터-게시까지"></a>
 
