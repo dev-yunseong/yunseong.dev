@@ -116,7 +116,7 @@ if (!Objects.equals(reviewedRevision, revision(draft, current))) {
 }
 ```
 
-[승인 직전 초안과 공개 글 비교 · MemoDraftService.java L69–74](https://github.com/dev-yunseong/personal-website/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/blog/service/MemoDraftService.java#L69-L74)
+[승인 직전 초안과 공개 글 비교 · MemoDraftService.java L69–74](https://github.com/dev-yunseong/yunseong.dev/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/blog/service/MemoDraftService.java#L69-L74)
 
 ## 주요 API와 접근 권한
 
@@ -144,7 +144,7 @@ while ((item = requestQueue.poll()) != null) {
 requestStatisticsRepository.saveAll(snapshot);
 ```
 
-[통계 큐 처리 · RequestStatisticsService.java L98–105](https://github.com/dev-yunseong/personal-website/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L98-L105)
+[통계 큐 처리 · RequestStatisticsService.java L98–105](https://github.com/dev-yunseong/yunseong.dev/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L98-L105)
 
 **저장 방식 비교** — PostgreSQL 16.15에서 방문 기록 2,000건을 방식별로 5회 저장했습니다.<br>
 두 방식 모두 INSERT는 2,000회 실행했습니다.
