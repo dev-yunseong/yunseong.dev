@@ -8,7 +8,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  # Keep the image path used by Watchtower independent of the repository name.
+  # 저장소 이름이 바뀌어도 Watchtower가 기존 경로에서 새 이미지를 받도록 합니다.
   IMAGE_NAME: ${{ github.repository_owner }}/personal-website
 
 jobs:
