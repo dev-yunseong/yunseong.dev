@@ -8,7 +8,8 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  # 저장소 이름이 바뀌어도 Watchtower가 기존 경로에서 새 이미지를 받도록 합니다.
+  IMAGE_NAME: ${{ github.repository_owner }}/personal-website
 
 jobs:
   test:
