@@ -9,7 +9,7 @@
 
 ## 프로젝트 개요
 
-**yunseong.dev**는 개발 기록과 프로젝트를 소개하는 개인 웹사이트입니다.
+**yunseong.dev** — 개발 기록과 프로젝트를 소개하는 개인 웹사이트
 
 - **방문자** — 개발 글과 [일별 브리핑](docs/usage.md#에이전트-브리핑) 열람, 글에서 궁금한 점을 AI 에이전트에게 질문
 - **작성자**
@@ -31,13 +31,19 @@
 
 [CI 워크플로](.github/workflows/ci.yml) · [Dockerfile](Dockerfile) · [로컬 Compose 설정](compose.yaml) · [이미지 빌드](docs/usage.md#docker-이미지-직접-빌드)
 
+### 데이터 관리
+
+- **스키마 변경** — 서버 기동 시 [Flyway 마이그레이션](src/main/resources/db/migration) 적용
+- **백업** — cron 작업으로 PostgreSQL 정기 백업
+- **공개 범위** — [목록·상세 조회와 검색](src/test/java/dev/yunseong/website/blog/service/MemoServiceTest.java#L144-L201)에서 비공개 글 제외
+
 <a id="markdown-초안부터-게시까지"></a>
 
 ## CLI 초안 검토와 게시
 
-CLI로 초안을 제출하면 비공개 검토 주소가 발급됩니다.<br>
-관리자는 콘솔에서 기존 글과 초안을 비교한 뒤 게시합니다.<br>
-초안은 승인 전까지 비공개이며, 첨부 이미지는 업로드 즉시 공개됩니다.
+- **CLI 제출** — Markdown 초안 전송 후 비공개 검토 주소 발급
+- **관리자 콘솔** — 기존 글과 초안을 비교한 뒤 게시
+- **공개 범위** — 초안은 승인 전까지 비공개, 첨부 이미지는 업로드 즉시 공개
 
 | 데스크톱 | 모바일 |
 | --- | --- |
@@ -54,8 +60,9 @@ CLI로 초안을 제출하면 비공개 검토 주소가 발급됩니다.<br>
 
 ## 방문 통계 수집과 저장
 
-방문 기록은 메모리 큐에 모아 5분마다 한 트랜잭션으로 저장합니다.<br>
-저장 도중 들어온 기록이 삭제되지 않도록 `poll()`로 꺼낸 항목만 저장합니다.
+- **요청 처리** — 공개 경로의 요청 경로, 응답 상태와 소요 시간, 봇 판정 결과를 [메모리 큐에 기록](src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L53-L69)
+- **DB 저장** — 5분마다 `poll()`로 꺼낸 기록만 한 트랜잭션으로 저장. 저장 중 새로 들어온 기록은 다음 주기에 처리
+- **통계 조회** — [방문자와 세션 집계](src/main/java/dev/yunseong/website/manage/service/VisitorSessionService.java) 시 조회 기간과 봇 포함 여부를 적용
 
 ```java
 List<RequestStatistics> snapshot = new ArrayList<>();
@@ -69,8 +76,8 @@ requestStatisticsRepository.saveAll(snapshot);
 
 [통계 큐 처리 · RequestStatisticsService.java L98–105](https://github.com/dev-yunseong/yunseong.dev/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L98-L105)
 
-**저장 방식 비교** — PostgreSQL 16.15에서 방문 기록 2,000건을 방식별로 5회 저장했습니다.<br>
-두 방식 모두 INSERT는 2,000회 실행했습니다.
+- **측정 조건** — PostgreSQL 16.15, 방문 기록 2,000건, 방식별 5회 반복
+- **INSERT 횟수** — 두 방식 모두 2,000회
 
 | 저장 방식 | 트랜잭션 수 | 전체 저장 시간 중앙값 |
 | --- | ---: | ---: |
@@ -79,7 +86,7 @@ requestStatisticsRepository.saveAll(snapshot);
 
 [측정 조건과 결과](https://yunseong.dev/public/blog/project/this-website/request-log-buffering) · [통계 서비스 테스트](src/test/java/dev/yunseong/website/manage/service/RequestStatisticsServiceTest.java)
 
-저장 전 서버를 재시작하면 큐에 남은 기록은 사라집니다.
+- **제약** — DB 저장 전 서버를 재시작하면 메모리 큐에 남은 기록 유실
 
 ## 테스트 전략
 
@@ -93,4 +100,5 @@ requestStatisticsRepository.saveAll(snapshot);
 ./gradlew test
 ```
 
-테스트 DB는 H2입니다. 의존성을 내려받으려면 [GitHub Packages 인증](docs/usage.md#1-github-인증-정보)이 필요합니다.
+- **테스트 DB** — H2
+- **의존성 다운로드** — [GitHub Packages 인증](docs/usage.md#1-github-인증-정보) 필요
