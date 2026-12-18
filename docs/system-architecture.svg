@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="402" viewBox="0 0 960 402" role="img" aria-labelledby="title desc">
+<title id="title">yunseong.dev 시스템 아키텍처</title>
+<desc id="desc">방문자와 관리자, CLI가 Spring Boot 서버를 사용합니다. 서버는 PostgreSQL과 pgvector로 글을 저장하고 검색하며, 이미지는 S3 호환 저장소에 보관하고 질문 답변에 OpenAI API를 사용합니다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#667c99"/></marker></defs>
+<rect width="960" height="402" fill="white"/>
+<g font-family="Arial, Malgun Gothic, sans-serif" text-anchor="middle" fill="#172c42">
+<rect x="348" y="60" width="264" height="282" rx="14" fill="#fbfdfa" stroke="#72a25b" stroke-width="1.8" stroke-dasharray="8 5"/>
+<rect x="396" y="42" width="168" height="34" fill="white"/>
+<text x="480" y="67" font-size="22" font-weight="700" fill="#172c42">yunseong.dev</text>
+<g transform="translate(480 163)" fill="#589d2a" stroke-linecap="round" stroke-linejoin="round"><path d="M-23 -40H23L46 0L23 40H-23L-46 0Z"/><path d="M0 -23V-2 M-13 -17A23 23 0 1 0 13 -17" fill="none" stroke="white" stroke-width="7"/></g>
+<text x="480" y="242" font-size="23" font-weight="700" fill="#172c42">Spring Boot</text>
+<text x="480" y="278" font-size="17" font-weight="400" fill="#344b65">Thymeleaf · Spring AI</text>
+<g transform="translate(91 55)" fill="#355f9a" stroke-linecap="round" stroke-linejoin="round"><circle cy="-12" r="15"/><path d="M-30 26Q-28 3 -12 3Q0 12 12 3Q28 3 30 26Z"/></g>
+<g transform="translate(91 184)" fill="#355f9a" stroke-linecap="round" stroke-linejoin="round"><rect x="-32" y="-24" width="64" height="48" rx="4"/><path fill="white" d="M-28 -12H28V20H-28Z"/><circle cx="-22" cy="-18" r="2" fill="white"/><circle cx="-15" cy="-18" r="2" fill="white"/><path stroke="#355f9a" stroke-width="4" d="M-17 -1H-5 M-17 8H-9 M1 5L7 11L19 -3" fill="none"/></g>
+<g transform="translate(91 314)" fill="#304565" stroke-linecap="round" stroke-linejoin="round"><rect x="-32" y="-24" width="64" height="48" rx="5"/><path d="M-18 -10L-7 0L-18 10 M0 10H17" stroke="white" stroke-width="4" fill="none"/></g>
+<g transform="translate(867 55)" fill="#197b73" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -24H22Q32 -24 32 -14V9Q32 19 22 19H-5L-19 30V19H-22Q-32 19 -32 9V-14Q-32 -24 -22 -24Z"/><path d="M-3 -17Q-1 -4 10 -2Q-1 0 -3 13Q-5 0 -16 -2Q-5 -4 -3 -17M14 -17L16 -12L21 -10L16 -8L14 -3L12 -8L7 -10L12 -12Z" fill="white"/></g>
+<g transform="translate(867 184)" fill="#35628b" stroke-linecap="round" stroke-linejoin="round"><path d="M-28 -20V20A28 10 0 0 0 28 20V-20Z"/><ellipse cy="-20" rx="28" ry="10" stroke="white" stroke-width="2"/><path d="M-28 -7A28 10 0 0 0 28 -7M-28 6A28 10 0 0 0 28 6" stroke="white" stroke-width="2" fill="none"/></g>
+<g transform="translate(867 314)" fill="#b56721" stroke-linecap="round" stroke-linejoin="round"><path d="M-28 -19L-21 21Q0 34 21 21L28 -19Z"/><ellipse cy="-19" rx="28" ry="8" stroke="white" stroke-width="2"/><path d="M-21 -5Q0 29 21 -5" stroke="white" stroke-width="2.7" fill="none"/></g>
+<text x="91" y="111" font-size="18" font-weight="600" fill="#172c42">방문자</text>
+<text x="91" y="241" font-size="18" font-weight="600" fill="#172c42">관리자 웹</text>
+<text x="91" y="371" font-size="18" font-weight="600" fill="#172c42">CLI</text>
+<text x="867" y="111" font-size="18" font-weight="600" fill="#172c42">OpenAI API</text>
+<text x="867" y="241" font-size="18" font-weight="600" fill="#172c42">PostgreSQL</text>
+<text x="867" y="371" font-size="18" font-weight="600" fill="#172c42">S3 호환 저장소</text>
+<path d="M139 55H268Q286 55 286 73V112Q286 130 304 130H346" stroke="#667c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M139 197H346" stroke="#667c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M139 314H268Q286 314 286 296V283Q286 265 304 265H346" stroke="#667c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M612 130H656Q674 130 674 112V73Q674 55 692 55H817" stroke="#667c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M612 197H817" stroke="#667c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M612 265H656Q674 265 674 283V296Q674 314 692 314H817" stroke="#667c99" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="214" y="40" font-size="17" font-weight="400" fill="#344b65">글 조회 · 질문</text>
+<text x="242" y="181" font-size="17" font-weight="400" fill="#344b65">직접 게시 · 초안 승인</text>
+<text x="214" y="298" font-size="17" font-weight="400" fill="#344b65">Markdown 초안</text>
+<text x="749" y="40" font-size="17" font-weight="400" fill="#344b65">답변 생성</text>
+<text x="716" y="181" font-size="17" font-weight="400" fill="#344b65">글 저장 · 벡터 검색</text>
+<text x="749" y="298" font-size="17" font-weight="400" fill="#344b65">이미지 저장</text>
+<text x="867" y="263" font-size="16" font-weight="400" fill="#344b65">pgvector</text>
+</g></svg>

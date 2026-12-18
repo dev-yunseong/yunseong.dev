@@ -21,14 +21,7 @@
 
 ## 시스템 아키텍처
 
-```mermaid
-flowchart LR
-    V[방문자] -->|공개 글 조회| S[Spring Boot]
-    C[CLI] -->|Markdown 초안| S
-    A[관리자 웹 화면] -->|직접 게시 또는 초안 승인| S
-    S -->|메모와 초안| DB[(PostgreSQL)]
-    S -->|이미지| F[S3 호환 저장소]
-```
+![방문자와 관리자 웹, CLI가 Spring Boot 서버에 연결됩니다. 서버는 OpenAI API로 답변을 생성하고 PostgreSQL과 pgvector로 글을 저장·검색하며 S3 호환 저장소에 이미지를 저장합니다.](docs/system-architecture.svg)
 
 <a id="deployment"></a>
 
