@@ -12,10 +12,9 @@
 **yunseong.dev** — 개발 기록과 프로젝트를 소개하는 개인 웹사이트
 
 - **방문자** — 개발 글과 [일별 브리핑](docs/usage.md#에이전트-브리핑) 열람, 글에서 궁금한 점을 AI 에이전트에게 질문
-- **작성자**
-  - **웹** — 관리자 계정으로 로그인해 [글 작성·수정 후 바로 게시](src/main/java/dev/yunseong/website/blog/controller/AdminMemoController.java)
-  - **CLI** — [Markdown 초안 제출](docs/usage.md#초안-제출과-승인), 제목 변경, 이미지 업로드
-- **관리자 콘솔** — 초안 검토와 게시 승인, 프로젝트 보고서 조회
+- **웹 작성** — 관리자 계정으로 로그인해 [글 작성·수정 후 바로 게시](src/main/java/dev/yunseong/website/blog/controller/AdminMemoController.java)
+- **CLI** — [Markdown 초안 제출](docs/usage.md#초안-제출과-승인), 제목 변경, 이미지 업로드
+- **관리자 콘솔** — 초안 검토, 프로젝트 보고서 조회
 
 [사이트 방문](https://yunseong.dev) · [배포 구조](#deployment) · [초안 검토](#markdown-초안부터-게시까지) · [로컬 실행](docs/usage.md#로컬-실행) · [CLI 설치](docs/usage.md#website-cli-설치) · [관리자 콘솔](docs/usage.md#관리자-로그인-유지와-프로젝트-콘솔)
 
@@ -41,9 +40,9 @@
 
 ## CLI 초안 검토와 게시
 
-- **CLI 제출** — Markdown 초안 전송 후 비공개 검토 주소 발급
-- **관리자 콘솔** — 기존 글과 초안을 비교한 뒤 게시
-- **공개 범위** — 초안은 승인 전까지 비공개, 첨부 이미지는 업로드 즉시 공개
+- **초안 제출** — CLI로 제출하면 서버가 비공개 검토 주소 발급
+- **게시** — 관리자 콘솔에서 기존 글과 초안 비교 후 승인
+- **첨부 이미지** — 초안 승인 전에도 업로드 즉시 공개
 
 | 데스크톱 | 모바일 |
 | --- | --- |
@@ -60,8 +59,8 @@
 
 ## 방문 통계 수집과 저장
 
-- **요청 처리** — 공개 경로의 요청 경로, 응답 상태와 소요 시간, 봇 판정 결과를 [메모리 큐에 기록](src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L53-L69)
-- **DB 저장** — 5분마다 `poll()`로 꺼낸 기록만 한 트랜잭션으로 저장. 저장 중 새로 들어온 기록은 다음 주기에 처리
+- **요청 처리** — 공개 페이지의 요청 경로, 응답 상태와 소요 시간, 봇 판정 결과를 [메모리 큐에 기록](src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L53-L69)
+- **DB 저장** — 5분마다 메모리 큐에서 `poll()`로 꺼낸 기록을 한 트랜잭션으로 저장
 - **통계 조회** — [방문자와 세션 집계](src/main/java/dev/yunseong/website/manage/service/VisitorSessionService.java) 시 조회 기간과 봇 포함 여부를 적용
 
 ```java
@@ -76,8 +75,7 @@ requestStatisticsRepository.saveAll(snapshot);
 
 [통계 큐 처리 · RequestStatisticsService.java L98–105](https://github.com/dev-yunseong/yunseong.dev/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/manage/service/RequestStatisticsService.java#L98-L105)
 
-- **측정 조건** — PostgreSQL 16.15, 방문 기록 2,000건, 방식별 5회 반복
-- **INSERT 횟수** — 두 방식 모두 2,000회
+- **측정 조건** — PostgreSQL 16.15에서 방문 기록 2,000건을 건별 `INSERT`로 저장. 방식별 5회 실행
 
 | 저장 방식 | 트랜잭션 수 | 전체 저장 시간 중앙값 |
 | --- | ---: | ---: |
