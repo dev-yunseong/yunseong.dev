@@ -27,23 +27,7 @@
 
 ## 배포 아키텍처
 
-```mermaid
-flowchart TB
-    subgraph CI["GitHub Actions"]
-        PR["Pull request"] --> T["Gradle 테스트"]
-        Main["main 푸시"] --> T
-        T -->|main 푸시에서 통과| B["Docker 이미지 빌드"]
-    end
-    B -->|커밋 SHA 및 latest| G["GitHub Container Registry"]
-    subgraph Host["Linux 홈서버"]
-        W["Watchtower"] -->|컨테이너 교체| S["Spring Boot · 8080"]
-        N["nginx"] -->|HTTP 요청 전달| S
-    end
-    G -. 새 이미지 .-> W
-    U["방문자"] -->|HTTPS| N
-    S --> DB[("PostgreSQL · pgvector")]
-    S --> F["S3 호환 이미지 저장소"]
-```
+![main 푸시 후 GitHub Actions가 테스트를 통과한 Docker 이미지를 GHCR에 게시하면 Watchtower가 홈서버의 컨테이너를 교체합니다. 방문자 요청은 NGINX를 거쳐 Spring Boot로 전달됩니다.](docs/deployment-architecture.svg)
 
 [CI 워크플로](.github/workflows/ci.yml) · [Dockerfile](Dockerfile) · [로컬 Compose 설정](compose.yaml) · [이미지 빌드](docs/usage.md#docker-이미지-직접-빌드)
 
@@ -58,22 +42,6 @@ CLI로 초안을 제출하면 비공개 검토 주소가 발급됩니다.<br>
 | 데스크톱 | 모바일 |
 | --- | --- |
 | ![관리자 콘솔의 초안 미리보기](docs/screenshots/draft-preview-desktop.png) | ![휴대전화에서 본 초안](docs/screenshots/draft-preview-mobile.png) |
-
-### 검토한 버전만 게시
-
-검토 중에 초안이나 원문이 바뀌면 서버는 승인 요청에 **HTTP 409**를 반환합니다.<br>
-승인 시 글 게시와 초안 삭제를 한 트랜잭션으로 처리합니다.
-
-```java
-Memo draft = requireDraft(repository.findByIdForUpdate(id).orElseThrow(MemoNotFoundException::new));
-String target = targetOf(draft);
-Memo current = repository.findByNameForUpdate(target).orElse(null);
-if (!Objects.equals(reviewedRevision, revision(draft, current))) {
-    throw new ResponseStatusException(HttpStatus.CONFLICT, "초안 또는 원문이 변경되었습니다. 다시 검토하세요.");
-}
-```
-
-[승인 직전 초안과 공개 글 비교 · MemoDraftService.java L69–74](https://github.com/dev-yunseong/yunseong.dev/blob/cbb79021befc7d0a60416a21e0b52940e2d702db/src/main/java/dev/yunseong/website/blog/service/MemoDraftService.java#L69-L74)
 
 ## 주요 API와 접근 권한
 
