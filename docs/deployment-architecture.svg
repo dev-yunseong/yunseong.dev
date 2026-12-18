@@ -21,9 +21,9 @@
 <text x="566" y="43" font-size="16" font-weight="400" fill="#333">이미지 게시</text>
 <g transform="translate(660 57)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#30343a" stroke-width="2.7"><path d="M0 -29L26 -15V15L0 29L-26 15V-15Z M-26 -15L0 0L26 -15M0 0V29M-13 -22L13 -7V5"/></g></g>
 <text x="660" y="111" font-size="18" font-weight="400" fill="#17191b">GHCR</text>
-<path d="M697 57H908V221H708" fill="none" stroke="#59616b" stroke-width="1.6" marker-end="url(#arrow)"/>
-<text x="798" y="43" font-size="16" font-weight="400" fill="#333">SHA · latest</text>
-<text x="825" y="207" font-size="16" font-weight="400" fill="#333">새 이미지</text>
+<path d="M660 121V178" fill="none" stroke="#59616b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="566" y="80" font-size="16" font-weight="400" fill="#333">SHA · latest</text>
+<text x="604" y="145" font-size="16" font-weight="400" fill="#333">새 이미지</text>
 <g transform="translate(660 221)" fill="#345a7f" stroke-linecap="round" stroke-linejoin="round"><path d="M-17 -13V-25L0 -35L17 -25V-13H11V-23H-11V-13Z M-21 -11H21V-6H-21Z M-10 -4H10L17 30H-17Z"/><path d="M-12 5L12 0L13 8L-14 14Z" fill="white"/><path d="M-23 -22L-33 -25M-23 -17L-33 -14M23 -22L33 -25M23 -17L33 -14" stroke="#345a7f" stroke-width="2.6"/></g>
 <text x="660" y="275" font-size="18" font-weight="400" fill="#17191b">Watchtower</text>
 <path d="M660 286V337" fill="none" stroke="#59616b" stroke-width="1.6" marker-end="url(#arrow)"/>
